@@ -1,0 +1,885 @@
+<!doctype html>
+<html lang="es" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cero Plaga - Gel Cebo Mata Cucarachas</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'bio-green': '#5e8439',
+            'bio-green-80': 'rgba(94, 132, 57, 0.8)',
+            'bio-green-60': 'rgba(94, 132, 57, 0.6)',
+            'bio-green-30': 'rgba(94, 132, 57, 0.3)',
+            'bio-gray': '#2e2c2b',
+            'bio-bg': '#e6e6e6'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body { height: 100%; margin: 0; box-sizing: border-box; }
+    body { font-family: 'Open Sans', sans-serif; }
+    h1, h2, h3, h4, .font-heading { font-family: 'Poppins', sans-serif; }
+    .gel-tube { filter: drop-shadow(0 24px 48px rgba(0,0,0,0.35)); }
+    .product-img-wrap { position: relative; display: inline-block; }
+    .product-img-shadow { position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%); width: 120px; height: 12px; background: rgba(0,0,0,0.06); border-radius: 50%; filter: blur(12px); z-index: 0; }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .float-anim { animation: float 3s ease-in-out infinite; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-up { animation: fadeUp 0.6s ease-out forwards; }
+    .fade-up-d1 { animation-delay: 0.1s; opacity: 0; }
+    .fade-up-d2 { animation-delay: 0.2s; opacity: 0; }
+    .fade-up-d3 { animation-delay: 0.3s; opacity: 0; }
+    .fade-up-d4 { animation-delay: 0.4s; opacity: 0; }
+    .modal-overlay { background: rgba(46, 44, 43, 0.55); backdrop-filter: blur(4px); }
+    .pago-label { display: flex; align-items: center; justify-content: center; gap: 8px; border: 2px solid rgba(46,44,43,0.2); border-radius: 10px; padding: 10px 12px; font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: all 0.2s; user-select: none; }
+    .pago-label:hover { background: rgba(94,132,57,0.15); }
+    .pago-label.selected { border-color: #5e8439; background: rgba(94,132,57,0.2); }
+    .kit-btn { flex: 1; border: 2px solid rgba(46,44,43,0.2); border-radius: 10px; padding: 10px 8px; text-align: center; cursor: pointer; transition: all 0.2s; background: white; }
+    .kit-btn:hover { background: rgba(94,132,57,0.1); border-color: #5e8439; }
+    .kit-btn.selected { border-color: #5e8439; background: rgba(94,132,57,0.18); }
+    .kit-btn .kit-qty { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1.1rem; color: #5e8439; }
+    .kit-btn .kit-label { font-size: 0.65rem; color: #2e2c2b; margin-top: 2px; }
+    .kit-btn .kit-price { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 0.8rem; color: #5e8439; margin-top: 4px; }
+    .hero-price { font-size: 3rem; line-height: 1; }
+    @media (max-width: 640px) {
+      .hero-price { font-size: 3.75rem; }
+    }
+    /* Ensure short questions stay on one line on small screens */
+    @media (max-width: 640px) {
+      .single-line-question { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 1.1rem !important; }
+    }
+    /* Slightly smaller for '¿Por qué elegir Cero Plaga?' on mobile */
+    @media (max-width: 640px) {
+      .mobile-smaller { font-size: 1.25rem !important; }
+    }
+    /* CTA description smaller than question */
+    .cta-desc { font-size: 1rem; }
+    @media (max-width: 640px) {
+      .cta-desc { font-size: 0.95rem; }
+    }
+    .contact-panel { position: fixed; right: 1rem; top: 5rem; width: min(20rem, calc(100vw - 2rem)); background: rgba(255,255,255,0.98); border: 1px solid rgba(46,44,43,0.12); box-shadow: 0 24px 60px rgba(0,0,0,0.14); border-radius: 1rem; padding: 1rem 1rem 0.75rem; z-index: 60; backdrop-filter: blur(10px); transition: transform 0.25s ease, opacity 0.25s ease; opacity: 0; transform: translateX(16px); pointer-events: none; }
+    .contact-panel.show { opacity: 1; transform: translateX(0); pointer-events: auto; }
+    .contact-panel h3 { margin: 0 0 0.75rem; font-size: 1rem; letter-spacing: 0.02em; }
+    .contact-panel .contact-line { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; font-size: 0.95rem; color: #2e2c2b; }
+    .contact-panel .contact-line svg { min-width: 1.25rem; min-height: 1.25rem; color: #5e8439; }
+    .contact-panel .close-panel { position: absolute; right: 0.75rem; top: 0.75rem; width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 999px; background: rgba(46,44,43,0.08); border: 1px solid rgba(46,44,43,0.1); cursor: pointer; }
+    #contact a.social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.25rem;
+      height: 2.25rem;
+      padding: 0;
+      line-height: 0;
+    }
+    #contact a.social-link > i,
+    #contact a.social-link > svg {
+      display: block;
+      width: 1rem;
+      height: 1rem;
+      margin: 0;
+    }
+    #contact a.social-link svg {
+      transform: translateY(0.05rem);
+    }
+    /* Mobile: compact right-side menu without icons and small close button */
+    @media (max-width: 640px) {
+      #mobile-nav { position: fixed !important; right: 0.75rem; top: 4.5rem; width: min(14rem, calc(100vw - 1.5rem)); border-radius: 0.75rem; box-shadow: 0 18px 40px rgba(0,0,0,0.12); border: 1px solid rgba(46,44,43,0.08); transform-origin: top right; z-index:50; }
+      #mobile-nav .flex.items-center.justify-between { padding-right: 0.6rem; }
+      /* hide icons inside the mobile menu list */
+      #mobile-nav .flex-col i[data-lucide] { display: none !important; }
+      /* make the close button compact */
+      #mobile-nav .close-mobile-btn { width: 1.25rem !important; height: 1.25rem !important; padding: 0.15rem; border-radius: 6px !important; background: transparent !important; border: none !important; }
+      #mobile-nav .close-mobile-btn i { width: 0.85rem !important; height: 0.85rem !important; }
+      /* tighten menu item spacing when icons removed */
+      #mobile-nav .flex-col button { padding-left: 0; padding-right: 0; }
+    }
+    /* WhatsApp Floating Button */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 8rem;
+      right: 2rem;
+      width: 3.5rem;
+      height: 3.5rem;
+      background: #5e8439;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(94, 132, 57, 0.4);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      z-index: 50;
+      border: none;
+      padding: 0;
+      line-height: 0;
+    }
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 20px rgba(94, 132, 57, 0.6);
+    }
+    .whatsapp-float svg {
+      width: 1.75rem;
+      height: 1.75rem;
+      color: white;
+    }
+    @media (max-width: 640px) {
+      .whatsapp-float {
+        bottom: 5rem;
+        right: 1rem;
+        width: 3rem;
+        height: 3rem;
+      }
+      .whatsapp-float svg {
+        width: 1.5rem;
+        height: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body class="bg-white text-bio-gray overflow-auto pt-20">
+  <div id="app" class="w-full">
+
+    <!-- HEADER -->
+    <header class="w-full bg-white border-b border-bio-gray/10 fixed top-0 z-40 h-20 shadow-sm">
+      <div class="max-w-5xl mx-auto w-full h-full px-4 sm:px-6 flex items-center justify-between">
+        <!-- Logo siempre a la izquierda -->
+        <div class="flex items-center">
+          <img src="images/logo.svg" class="h-10 sm:h-14 w-auto object-contain">
+        </div>
+        <button id="mobile-menu-toggle" type="button" onclick="toggleMobileNav()" class="sm:hidden flex items-center justify-center w-9 h-9 text-bio-gray hover:text-bio-green transition">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+        <nav class="hidden sm:flex items-center gap-8 text-sm font-semibold text-bio-gray">
+          <button onclick="document.getElementById('hero-section').scrollIntoView({ behavior: 'smooth' })" class="hover:text-bio-green transition flex items-center gap-1.5">
+            <i data-lucide="home" class="w-5 h-5"></i>
+            <span class="hidden sm:inline-flex">Inicio</span>
+          </button>
+          <button onclick="openModal()" class="hover:text-bio-green transition flex items-center gap-1.5">
+            <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+            <span class="hidden sm:inline-flex">Pedido</span>
+          </button>
+          <button onclick="openContactPanel()" class="hover:text-bio-green transition flex items-center gap-1.5">
+            <i data-lucide="mail" class="w-5 h-5"></i>
+            <span class="hidden sm:inline-flex">Contacto</span>
+          </button>
+        </nav>
+      </div>
+      <!-- Mobile Nav -->
+      <div id="mobile-nav" class="sm:hidden hidden flex-col bg-white border border-bio-gray/10 shadow-sm">
+        <div class="flex items-center justify-between px-4 py-3">
+          <span class="text-sm font-semibold text-bio-gray">Menú</span>
+          <button type="button" onclick="toggleMobileNav()" class="close-mobile-btn" aria-label="Cerrar menú">
+            <i data-lucide="x" class="w-3 h-3"></i>
+          </button>
+        </div>
+        <div class="flex flex-col px-4 pb-4 space-y-2">
+          <button onclick="toggleMobileNav(); document.getElementById('hero-section').scrollIntoView({ behavior: 'smooth' })" class="text-left w-full hover:text-bio-green transition flex items-center gap-3 py-3">
+            <i data-lucide="home" class="w-5 h-5"></i>
+            <span class="text-sm font-semibold">Inicio</span>
+          </button>
+          <button onclick="toggleMobileNav(); openModal()" class="text-left w-full hover:text-bio-green transition flex items-center gap-3 py-3">
+            <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+            <span class="text-sm font-semibold">Pedido</span>
+          </button>
+          <button onclick="toggleMobileNav(); openContactPanel()" class="text-left w-full hover:text-bio-green transition flex items-center gap-3 py-3">
+            <i data-lucide="mail" class="w-5 h-5"></i>
+            <span class="text-sm font-semibold">Contacto</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTACT PANEL -->
+    <div id="contact-panel" class="contact-panel hidden" aria-hidden="true">
+      <button type="button" onclick="closeContactPanel()" class="close-panel" aria-label="Cerrar contacto">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <h3>Contacto rápido</h3>
+      <div class="contact-line">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg>
+        <span>Info@ceroplaga.com</span>
+      </div>
+      <div class="contact-line">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92V21a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 1 4.18 2 2 0 0 1 3 2h4.09a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>809-391-3038</span>
+      </div>
+    </div>
+
+    <main class="w-full">
+
+      <!-- SECCIÓN 1: HERO -->
+      <section id="hero-section" class="w-full bg-white py-8 md:py-14 -mt-3">
+        <div class="max-w-5xl mx-auto px-4 flex flex-col md:flex-row items-center gap-3 md:gap-6">
+          <div class="flex-shrink-0 flex justify-center order-first md:order-none">
+            <div class="product-img-wrap">
+              <img src="images/product.svg" class="gel-tube w-[400px] h-auto">
+              <div class="product-img-shadow"></div>
+            </div>
+          </div>
+          <div class="flex-1 text-center md:text-left px-2 md:px-0">
+            <h1 class="fade-up fade-up-d2 font-heading font-extrabold text-3xl md:text-4xl lg:text-5xl text-bio-gray leading-tight mb-4">Gel Anti Cucarachas</h1>
+            <p class="fade-up fade-up-d3 text-bio-gray text-base md:text-lg mb-6 max-w-md mx-auto md:mx-0">Fórmula profesional que atrae e infecta la cucaracha para eliminar toda la colonia.</p>
+            <div class="fade-up fade-up-d3 flex flex-col sm:flex-row items-baseline gap-3 mb-6">
+              <span class="hero-price font-heading font-extrabold text-5xl md:text-6xl text-bio-green">RD$ 1,200</span>
+              <div class="flex items-center gap-1 text-bio-green text-sm font-semibold">
+                <i data-lucide="zap" class="w-3 h-3"></i><span>Envío gratis de 24 a 48 horas</span>
+              </div>
+            </div>
+            <button id="buy-btn" onclick="openModal()" class="fade-up fade-up-d4 font-heading font-bold text-base md:text-lg bg-bio-green hover:bg-bio-green-80 text-white px-8 py-4 shadow-lg shadow-bio-green-60 hover:shadow-xl transition-all duration-300 transform hover:scale-105 active:scale-95 w-full sm:w-auto">
+              <span class="flex items-center justify-center gap-2">
+                <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                <span>Compra ahora y paga en casa</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 2: BENEFICIOS -->
+      <section class="w-full py-14 bg-white -mt-6">
+        <div class="max-w-5xl mx-auto px-4">
+          <h2 class="font-heading font-bold text-2xl text-center text-bio-gray mb-10 mobile-smaller">¿Por qué elegir Cero Plaga?</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+            <div class="bg-white p-6 text-center border border-bio-green-30 hover:shadow-md transition">
+              <div class="w-12 h-12 flex items-center justify-center mx-auto mb-3">
+                <i data-lucide="target" class="w-8 h-8 text-bio-green"></i>
+              </div>
+              <h3 class="font-heading font-semibold text-sm mb-1 text-bio-gray">Efecto Dominó</h3>
+              <p class="text-xs text-bio-gray">Elimina toda la colonia, no solo las visibles.</p>
+            </div>
+            <div class="bg-white p-6 text-center border border-bio-green-30 hover:shadow-md transition">
+              <div class="w-12 h-12 flex items-center justify-center mx-auto mb-3">
+                <i data-lucide="shield" class="w-8 h-8 text-bio-green"></i>
+              </div>
+              <h3 class="font-heading font-semibold text-sm mb-1 text-bio-gray">Seguro en el Hogar</h3>
+              <p class="text-xs text-bio-gray">Apto para cocinas y áreas con mascotas.</p>
+            </div>
+            <div class="bg-white p-6 text-center border border-bio-green-30 hover:shadow-md transition">
+              <div class="w-12 h-12 flex items-center justify-center mx-auto mb-3">
+                <i data-lucide="droplets" class="w-8 h-8 text-bio-green"></i>
+              </div>
+              <h3 class="font-heading font-semibold text-sm mb-1 text-bio-gray">Fácil Aplicación</h3>
+              <p class="text-xs text-bio-gray">Aplica pequeñas gotas en rincones y grietas.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="w-full h-8"></div>
+
+      <!-- SECCIÓN 3: CTA VERDE -->
+      <section class="w-full py-12 bg-bio-green">
+        <div class="max-w-3xl mx-auto px-4 text-center">
+          <h2 class="font-heading font-bold text-2xl text-white mb-2 single-line-question">¿Listo para vivir sin cucarachas?</h2>
+          <p class="cta-desc text-white mb-6 opacity-90">Haz tu pedido ahora y recíbelo con envío gratis.</p>
+          <button onclick="openModal()" class="font-heading font-bold bg-white text-bio-green hover:bg-bio-bg px-8 py-3.5 shadow-lg transition transform hover:scale-105 active:scale-95">
+            <span>Compra ahora y paga en casa</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 4: REDES SOCIALES -->
+      <section id="contact" class="w-full py-10 bg-white">
+        <div class="max-w-3xl mx-auto px-4">
+          <div class="text-center mb-7">
+            <h2 class="font-heading font-bold text-xl text-bio-gray mb-2">Síguenos en redes</h2>
+          </div>
+          <div class="flex flex-row items-center justify-center gap-3">
+
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/ceroplagard" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"
+               class="group w-9 h-9 rounded-full border border-bio-green-30 bg-white flex items-center justify-center text-bio-gray hover:bg-bio-green hover:text-white hover:border-bio-green transition-all duration-200">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
+            </a>
+
+            <!-- TikTok -->
+            <a href="https://www.tiktok.com/@ceroplagard" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok"
+               class="group w-9 h-9 rounded-full border border-bio-green-30 bg-white flex items-center justify-center text-bio-gray hover:bg-bio-green hover:text-white hover:border-bio-green transition-all duration-200">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.75a8.24 8.24 0 0 0 4.82 1.55V6.84a4.85 4.85 0 0 1-1.05-.15z"/>
+              </svg>
+            </a>
+
+            <!-- YouTube -->
+            <a href="https://www.youtube.com/@ceroplagard" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"
+               class="group w-9 h-9 rounded-full border border-bio-green-30 bg-white flex items-center justify-center text-bio-gray hover:bg-bio-green hover:text-white hover:border-bio-green transition-all duration-200">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+              </svg>
+            </a>
+
+            <!-- Facebook -->
+            <a href="https://www.facebook.com/ceroplagard" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"
+               class="group w-9 h-9 rounded-full border border-bio-green-30 bg-white flex items-center justify-center text-bio-gray hover:bg-bio-green hover:text-white hover:border-bio-green transition-all duration-200">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+              </svg>
+            </a>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="w-full bg-bio-gray py-6">
+      <div class="max-w-5xl mx-auto px-4 text-center text-gray-400 text-xs">
+        <p>© 2026 Cero Plaga. Todos los derechos reservados.</p>
+      </div>
+    </footer>
+
+    <!-- MODAL DE PEDIDO -->
+    <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center modal-overlay p-3">
+      <div class="bg-white shadow-2xl w-full max-w-md max-h-[95vh] overflow-y-auto relative">
+        <button onclick="closeModal()" class="absolute top-3 right-3 w-9 h-9 flex items-center justify-center hover:bg-gray-100 transition z-10">
+          <i data-lucide="x" class="w-5 h-5 text-bio-gray"></i>
+        </button>
+        <div class="p-5 md:p-6">
+          <h2 class="font-heading font-bold text-xl text-bio-gray mb-1 pr-8">Confirma tu pedido</h2>
+          <p class="text-sm text-bio-gray mb-5">Recibe tu gel en casa · <strong class="text-bio-green">Envío rápido</strong></p>
+          <form id="order-form" onsubmit="submitOrder(event)" novalidate>
+            <div class="space-y-4">
+              <!-- Cantidad -->
+              <div>
+                <label class="block text-xs font-semibold text-bio-gray mb-2">Cantidad</label>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" class="kit-btn selected" data-qty="1" data-price="1200" onclick="selectKit(this)">
+                    <div class="kit-qty">1</div>
+                    <div class="kit-label">unidad</div>
+                    <div class="kit-price">RD$ 1,200</div>
+                  </button>
+                  <button type="button" class="kit-btn" data-qty="2" data-price="2000" onclick="selectKit(this)">
+                    <div class="kit-qty">2</div>
+                    <div class="kit-label">unidades</div>
+                    <div class="kit-price">RD$ 2,000</div>
+                  </button>
+                  <button type="button" class="kit-btn" data-qty="3" data-price="2800" onclick="selectKit(this)">
+                    <div class="kit-qty">3</div>
+                    <div class="kit-label">unidades</div>
+                    <div class="kit-price">RD$ 2,800</div>
+                  </button>
+                </div>
+                <div id="custom-control" class="hidden mt-2 flex items-center justify-between gap-2 text-xs text-bio-gray">
+                  <span class="font-semibold text-bio-gray">Cantidad personalizada</span>
+                  <div class="flex items-center gap-2">
+                    <button type="button" id="custom-qty-sub-btn" onclick="decrementCustomQty()" class="text-xs font-semibold text-bio-green border border-bio-green/30 rounded-lg px-2.5 py-1.5 hover:bg-bio-green/10 transition">-</button>
+                    <span id="custom-qty-label" class="text-sm font-semibold text-bio-green">4</span>
+                    <button type="button" id="custom-qty-add-btn" onclick="incrementCustomQty()" class="text-xs font-semibold text-bio-green border border-bio-green/30 rounded-lg px-2.5 py-1.5 hover:bg-bio-green/10 transition">+</button>
+                  </div>
+                </div>
+                <button type="button" id="custom-toggle-btn" class="text-[11px] font-semibold text-bio-green mt-2 underline underline-offset-2" onclick="openCustomQty()">Cantidad personalizada</button>
+                <input type="hidden" id="modal-quantity" value="1">
+                <input type="hidden" id="modal-price" value="1200">
+              </div>
+
+              <!-- Nombre y apellido -->
+              <div>
+                <label for="inp-nombre" class="block text-xs font-semibold text-bio-gray mb-1">Nombre y apellido</label>
+                <input type="text" id="inp-nombre" placeholder="Nombre y apellido" class="w-full border border-bio-gray/20 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-bio-green-60 focus:border-bio-green transition">
+              </div>
+
+              <!-- WhatsApp -->
+              <div>
+                <label for="inp-whatsapp" class="block text-xs font-semibold text-bio-gray mb-1">WhatsApp</label>
+                <div class="relative">
+                  <span class="absolute left-3 top-1/2 -translate-y-1/2 text-bio-green">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                    </svg>
+                  </span>
+                  <input type="tel" id="inp-whatsapp" required placeholder="809-000-0000" class="w-full border border-bio-gray/20 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-bio-green-60 focus:border-bio-green transition pl-9">
+                </div>
+              </div>
+
+              <!-- Método de pago -->
+              <div>
+                <label class="block text-xs font-semibold text-bio-gray mb-2">Método de pago</label>
+                <div class="flex gap-3">
+                  <div class="flex-1">
+                    <div class="pago-label selected" id="label-efectivo" onclick="selectPago('Efectivo')">
+                      <i data-lucide="banknote" class="w-4 h-4"></i><span>Efectivo</span>
+                    </div>
+                  </div>
+                  <div class="flex-1">
+                    <div class="pago-label" id="label-transferencia" onclick="selectPago('Transferencia')">
+                      <i data-lucide="landmark" class="w-4 h-4"></i><span>Transferencia</span>
+                    </div>
+                  </div>
+                </div>
+                <input type="hidden" id="inp-pago" value="Efectivo">
+              </div>
+
+              <!-- Banco -->
+              <div id="bank-section" class="hidden">
+                <label for="bank-select" class="block text-xs font-semibold text-bio-gray mb-2">Banco</label>
+                <select id="bank-select" class="w-full border border-bio-gray/20 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-bio-green-60 focus:border-bio-green transition">
+                  <option value="">-- Elige un banco --</option>
+                  <option value="BHD">BHD - Banco BHD</option>
+                  <option value="POPULAR">POPULAR - Banco Popular</option>
+                  <option value="APAP">APAP - Asociación Popular de Ahorros</option>
+                  <option value="BANRESERVA">BANRESERVA - Banco de Reservas</option>
+                  <option value="QIK">Qik - Billetera Digital</option>
+                </select>
+              </div>
+
+              <!-- Info del banco -->
+              <div id="bank-info" class="hidden bg-bio-green-30 border border-bio-green-60 p-3.5">
+                <p class="text-xs font-semibold text-bio-gray mb-2">Datos para transferencia</p>
+                <div id="bank-details" class="text-xs text-bio-gray space-y-1"></div>
+                <div class="mt-3 pt-3 border-t border-bio-green-60">
+                  <label for="transfer-photo" class="block text-xs font-semibold text-bio-gray mb-2">Foto del comprobante <span class="font-normal opacity-60">(Opcional)</span></label>
+                  <div class="relative">
+                    <input type="file" id="transfer-photo" accept="image/*" class="sr-only">
+                    <label for="transfer-photo" class="flex items-center justify-center gap-2 border-2 border-dashed border-bio-green-60 py-3 px-3 cursor-pointer hover:bg-bio-green-30 transition text-xs text-bio-gray font-medium">
+                      <i data-lucide="camera" class="w-4 h-4"></i>
+                      <span id="photo-label">Selecciona o toma una foto</span>
+                    </label>
+                  </div>
+                  <div id="photo-preview" class="hidden mt-2">
+                    <img id="preview-img" src="" alt="Comprobante" class="w-full border border-bio-green-60 max-h-48 object-cover">
+                    <button type="button" onclick="clearPhoto()" class="w-full mt-2 text-xs text-red-600 hover:text-red-700 font-medium">Cambiar foto</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Dirección -->
+              <div>
+                <label class="block text-xs font-semibold text-bio-gray mb-2">Dirección de entrega</label>
+                <div class="space-y-2">
+                  <select id="inp-provincia" required class="w-full border border-bio-gray/20 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-bio-green-60 focus:border-bio-green transition">
+                    <option value="">-- Selecciona Provincia --</option>
+                    <option>Distrito Nacional</option>
+                    <option>Santo Domingo</option>
+                    <option>Santiago</option>
+                    <option>La Altagracia</option>
+                    <option>San Cristóbal</option>
+                    <option>La Romana</option>
+                    <option>Puerto Plata</option>
+                    <option>La Vega</option>
+                    <option>San Pedro de Macorís</option>
+                    <option>Duarte</option>
+                    <option>Espaillat</option>
+                    <option>Azua</option>
+                    <option>Barahona</option>
+                    <option>El Seibo</option>
+                    <option>Hato Mayor</option>
+                    <option>Hermanas Mirabal</option>
+                    <option>Independencia</option>
+                    <option>María Trinidad Sánchez</option>
+                    <option>Monseñor Nouel</option>
+                    <option>Monte Cristi</option>
+                    <option>Monte Plata</option>
+                    <option>Pedernales</option>
+                    <option>Peravia</option>
+                    <option>Samaná</option>
+                    <option>Sánchez Ramírez</option>
+                    <option>San José de Ocoa</option>
+                    <option>San Juan</option>
+                    <option>Santiago Rodríguez</option>
+                    <option>Valverde</option>
+                    <option>Dajabón</option>
+                    <option>Elías Piña</option>
+                  </select>
+                  <input type="text" id="inp-sector" required placeholder="Sector / Barrio / Municipio" class="w-full border border-bio-gray/20 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-bio-green-60 focus:border-bio-green transition">
+                  <textarea id="inp-direccion" required rows="2" placeholder="Calle, número, referencia (ej: frente al Supermercado Nacional)..." class="w-full border border-bio-gray/20 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-bio-green-60 focus:border-bio-green transition resize-none"></textarea>
+                </div>
+              </div>
+
+              <!-- Código promo -->
+              <div>
+                <label class="flex items-center gap-2 text-xs font-semibold text-bio-gray mb-1">
+                  <input id="promo-toggle" type="checkbox" class="h-4 w-4 text-bio-green" />
+                  <span class="text-[11px]">Añadir código promocional</span>
+                </label>
+                <div id="promo-input-wrapper" class="hidden mt-2">
+                  <input type="text" id="inp-promo" placeholder="Ingresa tu código" class="w-full border border-bio-gray/20 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-bio-green-60 focus:border-bio-green transition">
+                </div>
+              </div>
+            </div>
+
+            <div id="form-error" class="hidden mt-3 text-red-700 text-xs font-medium bg-red-50 border border-red-200 px-3 py-2"></div>
+            <div class="mt-4 text-sm text-bio-gray flex items-center justify-between">
+              <span>Total:</span>
+              <strong class="text-bio-green" id="subtotal-text">RD$ 1,200</strong>
+            </div>
+            <button type="submit" id="submit-btn" class="w-full mt-4 font-heading font-bold bg-bio-green hover:bg-bio-green-80 text-white py-3.5 shadow-lg shadow-bio-green-60 transition transform hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-2">
+              <span id="submit-text">Confirmar Pedido</span>
+              <span id="submit-spinner" class="hidden w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL DE ÉXITO -->
+    <div id="success-modal" class="fixed inset-0 z-50 hidden items-center justify-center modal-overlay p-4">
+      <div class="bg-white shadow-2xl w-full max-w-sm p-8 text-center">
+        <div class="w-16 h-16 bg-green-100 flex items-center justify-center mx-auto mb-4">
+          <i data-lucide="check-circle" class="w-8 h-8 text-bio-green"></i>
+        </div>
+        <h2 class="font-heading font-bold text-xl text-bio-gray mb-2">Pedido enviado</h2>
+        <p class="text-sm text-bio-gray mb-5">Se ha generado la orden. Continúa en WhatsApp para finalizar.</p>
+        <button onclick="closeSuccess()" class="font-heading font-semibold bg-bio-green hover:bg-bio-green-80 text-white px-6 py-2.5 transition">Cerrar</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function selectKit(btn) {
+      document.querySelectorAll('.kit-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      const customControl = document.getElementById('custom-control');
+      const customToggle = document.getElementById('custom-toggle-btn');
+      if (customControl) customControl.classList.add('hidden');
+      if (customToggle) customToggle.classList.remove('hidden');
+      let quantity = parseInt(btn.dataset.qty || '0');
+      let price = 0;
+      price = parseInt(btn.dataset.price);
+      document.getElementById('modal-quantity').value = quantity;
+      document.getElementById('modal-price').value = price;
+      document.getElementById('subtotal-text').textContent = 'RD$ ' + price.toLocaleString();
+    }
+
+    function openCustomQty() {
+      const customControl = document.getElementById('custom-control');
+      const customToggle = document.getElementById('custom-toggle-btn');
+      const customQtyLabel = document.getElementById('custom-qty-label');
+      // deselect standard kit buttons
+      document.querySelectorAll('.kit-btn').forEach(b => b.classList.remove('selected'));
+      if (customToggle) customToggle.classList.add('hidden');
+      if (customControl) customControl.classList.remove('hidden');
+      const quantity = 4;
+      if (customQtyLabel) customQtyLabel.textContent = quantity;
+      const price = quantity * 800 + 400;
+      document.getElementById('modal-quantity').value = quantity;
+      document.getElementById('modal-price').value = price;
+      document.getElementById('subtotal-text').textContent = 'RD$ ' + price.toLocaleString();
+      // update +/- buttons state
+      const sub = document.getElementById('custom-qty-sub-btn');
+      const add = document.getElementById('custom-qty-add-btn');
+      if (sub) sub.setAttribute('disabled', 'disabled');
+      if (add) add.removeAttribute('disabled');
+    }
+
+    function incrementCustomQty() {
+      const customQtyLabel = document.getElementById('custom-qty-label');
+      if (!customQtyLabel) return;
+      let quantity = parseInt(customQtyLabel.textContent || '4');
+      if (isNaN(quantity) || quantity < 4) quantity = 4;
+      const addBtn = document.getElementById('custom-qty-add-btn');
+      const subBtn = document.getElementById('custom-qty-sub-btn');
+      if (quantity < 10) quantity += 1;
+      if (quantity > 10) quantity = 10;
+      customQtyLabel.textContent = quantity;
+      const price = quantity * 800 + 400;
+      document.getElementById('modal-quantity').value = quantity;
+      document.getElementById('modal-price').value = price;
+      document.getElementById('subtotal-text').textContent = 'RD$ ' + price.toLocaleString();
+      if (quantity >= 10) {
+        if (addBtn) addBtn.setAttribute('disabled', 'disabled');
+      } else {
+        if (addBtn) addBtn.removeAttribute('disabled');
+      }
+      if (quantity > 4) {
+        if (subBtn) subBtn.removeAttribute('disabled');
+      }
+    }
+
+    function decrementCustomQty() {
+      const customQtyLabel = document.getElementById('custom-qty-label');
+      if (!customQtyLabel) return;
+      let quantity = parseInt(customQtyLabel.textContent || '4');
+      if (isNaN(quantity)) quantity = 4;
+      const addBtn = document.getElementById('custom-qty-add-btn');
+      const subBtn = document.getElementById('custom-qty-sub-btn');
+      if (quantity > 4) quantity -= 1;
+      if (quantity < 4) quantity = 4;
+      customQtyLabel.textContent = quantity;
+      const price = quantity * 800 + 400;
+      document.getElementById('modal-quantity').value = quantity;
+      document.getElementById('modal-price').value = price;
+      document.getElementById('subtotal-text').textContent = 'RD$ ' + price.toLocaleString();
+      if (quantity <= 4) {
+        if (subBtn) subBtn.setAttribute('disabled', 'disabled');
+      } else {
+        if (subBtn) subBtn.removeAttribute('disabled');
+      }
+      if (quantity < 10) {
+        if (addBtn) addBtn.removeAttribute('disabled');
+      }
+    }
+
+    function selectPago(method) {
+      document.getElementById('inp-pago').value = method;
+      const lEf = document.getElementById('label-efectivo');
+      const lTr = document.getElementById('label-transferencia');
+      if (method === 'Efectivo') {
+        lEf.classList.add('selected'); lTr.classList.remove('selected');
+        document.getElementById('bank-section').classList.add('hidden');
+        document.getElementById('bank-info').classList.add('hidden');
+        document.getElementById('bank-select').value = '';
+        document.getElementById('bank-details').innerHTML = '';
+      } else {
+        lTr.classList.add('selected'); lEf.classList.remove('selected');
+        document.getElementById('bank-section').classList.remove('hidden');
+      }
+    }
+
+    const bankData = {
+      BHD: { nombre: 'BHD - Banco BHD', cuenta: '38598080012', titular: 'Jonayi Grullon', cedula: '402-12345678-9' },
+      POPULAR: { nombre: 'POPULAR - Banco Popular', cuenta: '828386607', titular: 'Jonayi Grullon', cedula: '402-12345678-9' },
+      APAP: { nombre: 'APAP - Asociación Popular de Ahorros', cuenta: '1025605454', titular: 'Jonayi Grullon', cedula: '402-12345678-9' },
+      BANRESERVA: { nombre: 'BANRESERVA - Banco de Reservas', cuenta: '1025605454', titular: 'Jonayi Grullon', cedula: '402-12345678-9' },
+      QIK: { nombre: 'Qik - Billetera Digital', cuenta: '1002517856', titular: 'Jonayi Grullon', cedula: 'N/A' }
+    };
+
+    document.getElementById('bank-select').addEventListener('change', function() {
+      const bankInfo = document.getElementById('bank-info');
+      const bankDetails = document.getElementById('bank-details');
+      if (!this.value) { bankInfo.classList.add('hidden'); bankDetails.innerHTML = ''; clearPhoto(); return; }
+      const d = bankData[this.value];
+      bankDetails.innerHTML = `<div><strong>Cuenta:</strong> ${d.cuenta}</div><div><strong>Titular:</strong> ${d.titular}</div>`;
+      bankInfo.classList.remove('hidden');
+    });
+
+    function clearPhoto() {
+      document.getElementById('transfer-photo').value = '';
+      document.getElementById('photo-preview').classList.add('hidden');
+      document.getElementById('photo-label').textContent = 'Selecciona o toma una foto';
+    }
+
+    document.getElementById('transfer-photo').addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        document.getElementById('preview-img').src = ev.target.result;
+        document.getElementById('photo-preview').classList.remove('hidden');
+        document.getElementById('photo-label').textContent = '✓ Foto seleccionada';
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function openModal() {
+      const m = document.getElementById('order-modal');
+      if (!m) return;
+      // lock background scroll (save position)
+      const scrollY = window.scrollY || document.documentElement.scrollTop;
+      document.body.style.position = 'fixed';
+      document.body.style.top = `-${scrollY}px`;
+      document.body.style.left = '0';
+      document.body.style.right = '0';
+      document.body.dataset.scrollY = scrollY;
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+
+    function closeModal() {
+      const m = document.getElementById('order-modal');
+      if (!m) return;
+      m.classList.add('hidden'); m.classList.remove('flex');
+      document.getElementById('order-form').reset();
+      document.getElementById('form-error').classList.add('hidden');
+      document.querySelectorAll('.kit-btn').forEach((b, i) => b.classList.toggle('selected', i === 0));
+      const customQtyLabel = document.getElementById('custom-qty-label');
+      const customControl = document.getElementById('custom-control');
+      const customToggle = document.getElementById('custom-toggle-btn');
+      if (customQtyLabel) customQtyLabel.textContent = '4';
+      if (customControl) customControl.classList.add('hidden');
+      if (customToggle) customToggle.classList.remove('hidden');
+      document.getElementById('modal-quantity').value = '1';
+      document.getElementById('modal-price').value = '1200';
+      document.getElementById('subtotal-text').textContent = 'RD$ 1,200';
+      selectPago('Efectivo');
+      clearPhoto();
+      // restore background scroll
+      const prev = document.body.dataset.scrollY;
+      if (prev !== undefined) {
+        document.body.style.position = '';
+        document.body.style.top = '';
+        document.body.style.left = '';
+        document.body.style.right = '';
+        window.scrollTo(0, parseInt(prev || '0'));
+        delete document.body.dataset.scrollY;
+      }
+    }
+
+    function openContactPanel() {
+      const panel = document.getElementById('contact-panel');
+      if (!panel) return;
+      panel.classList.remove('hidden');
+      panel.classList.add('show');
+    }
+
+    function closeContactPanel() {
+      const panel = document.getElementById('contact-panel');
+      if (!panel) return;
+      panel.classList.remove('show');
+      panel.classList.add('hidden');
+    }
+
+    function toggleMobileNav() {
+      const mobileNav = document.getElementById('mobile-nav');
+      if (!mobileNav) return;
+      
+      const isHidden = mobileNav.classList.contains('hidden');
+      
+      if (isHidden) {
+        // Show menu
+        mobileNav.classList.remove('hidden');
+        mobileNav.classList.add('flex', 'flex-col');
+        
+        // Create overlay to close when clicking outside
+        let overlay = document.getElementById('mobile-nav-overlay');
+        if (!overlay) {
+          overlay = document.createElement('div');
+          overlay.id = 'mobile-nav-overlay';
+          overlay.style.position = 'fixed';
+          overlay.style.inset = '0';
+          overlay.style.background = 'transparent';
+          overlay.style.zIndex = '49';
+          document.body.appendChild(overlay);
+          overlay.addEventListener('click', function() {
+            toggleMobileNav();
+          });
+        }
+      } else {
+        // Hide menu
+        mobileNav.classList.add('hidden');
+        mobileNav.classList.remove('flex', 'flex-col');
+        
+        const overlay = document.getElementById('mobile-nav-overlay');
+        if (overlay) overlay.remove();
+      }
+    }
+
+    function closeSuccess() {
+      const m = document.getElementById('success-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    async function submitOrder(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('form-error');
+      errEl.classList.add('hidden');
+
+      const nombre = document.getElementById('inp-nombre').value.trim();
+      const whatsapp = document.getElementById('inp-whatsapp').value.trim();
+      const pago = document.getElementById('inp-pago').value;
+      const banco = document.getElementById('bank-select').value || '';
+      const provincia = document.getElementById('inp-provincia').value;
+      const sector = document.getElementById('inp-sector').value.trim();
+      const direccion = document.getElementById('inp-direccion').value.trim();
+      const codigoPromo = document.getElementById('inp-promo').value.trim();
+      const cantidad = parseInt(document.getElementById('modal-quantity').value) || 1;
+      const precio = parseInt(document.getElementById('modal-price').value) || 1200;
+
+      if (!whatsapp) {
+        errEl.textContent = 'Por favor ingresa tu WhatsApp para continuar.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const btn = document.getElementById('submit-btn');
+      const txt = document.getElementById('submit-text');
+      const spin = document.getElementById('submit-spinner');
+      btn.disabled = true;
+      txt.textContent = 'Enviando...';
+      spin.classList.remove('hidden');
+
+      const orderLines = [
+        nombre ? `Nombre: ${nombre}` : null,
+        `WhatsApp del cliente: ${whatsapp}`,
+        `Cantidad: ${cantidad}`,
+        `Precio total: RD$ ${precio.toLocaleString()}`,
+        `Método de pago: ${pago}`,
+        banco ? `Banco: ${banco}` : null,
+        provincia ? `Provincia: ${provincia}` : null,
+        sector ? `Sector: ${sector}` : null,
+        direccion ? `Dirección: ${direccion}` : null,
+        codigoPromo ? `Código promo: ${codigoPromo}` : null
+      ].filter(Boolean);
+
+      const waText = `Hola, quiero hacer un pedido:\n${orderLines.join('\n')}`;
+      const waNumber = '18093913038';
+      const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(waText)}`;
+
+      window.open(waUrl, '_blank');
+
+      btn.disabled = false;
+      txt.textContent = 'Confirmar Pedido';
+      spin.classList.add('hidden');
+      closeModal();
+      const sm = document.getElementById('success-modal');
+      sm.classList.remove('hidden'); sm.classList.add('flex');
+    }
+
+    lucide.createIcons();
+    // Ajuste dinámico: maximizar tamaño de las preguntas en una sola línea en móviles
+    (function(){
+      function adjustFor(el) {
+        if (!el) return;
+        if (window.innerWidth > 640) { el.style.fontSize = ''; el.style.whiteSpace = ''; return; }
+        el.style.whiteSpace = 'nowrap';
+        const containerWidth = el.parentElement ? el.parentElement.clientWidth : el.clientWidth;
+        if (!containerWidth) return;
+        const maxPx = 48; // máximo a intentar
+        const minPx = 12;
+        let lo = minPx, hi = maxPx, best = minPx;
+        while (lo <= hi) {
+          const mid = Math.floor((lo + hi) / 2);
+          el.style.fontSize = mid + 'px';
+          const fits = el.scrollWidth <= containerWidth;
+          if (fits) { best = mid; lo = mid + 1; } else { hi = mid - 1; }
+        }
+        el.style.fontSize = best + 'px';
+      }
+
+      function adjustAll() {
+        const els = Array.from(document.querySelectorAll('.single-line-question'));
+        els.forEach(el => adjustFor(el));
+      }
+
+      let _deb;
+      function onResizeFit(){ clearTimeout(_deb); _deb = setTimeout(adjustAll, 80); }
+      document.addEventListener('DOMContentLoaded', adjustAll);
+      window.addEventListener('load', adjustAll);
+      window.addEventListener('resize', onResizeFit);
+      window.addEventListener('orientationchange', onResizeFit);
+    })();
+    
+    // WhatsApp Floating Button Handler
+    const whatsappBtn = document.getElementById('whatsapp-btn');
+    if (whatsappBtn) {
+      whatsappBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        const phoneNumber = '18093913038';
+        const message = 'Hola, me gustaría conocer más sobre Cero Plaga';
+        const waUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+        window.open(waUrl, '_blank');
+      });
+    }
+  </script>
+  
+  <!-- WhatsApp Floating Button -->
+  <button id="whatsapp-btn" class="whatsapp-float" title="Contacta con nosotros por WhatsApp">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421-7.403h-.004c-1.587 0-3.088.529-4.171 1.479l-.294.249-3.045-.797.812 2.949.236.375a6.035 6.035 0 0 0 5.466 3.779h.005c3.355 0 6.083-2.736 6.083-6.094 0-1.622-.63-3.149-1.777-4.298-1.146-1.147-2.673-1.779-4.311-1.779"/>
+      <path d="M12 0C5.373 0 0 5.373 0 12c0 2.149.547 4.247 1.583 6.11L.51 23.89l6.102-1.602A11.985 11.985 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0m0 22c-1.894 0-3.748-.461-5.41-1.343l-.388-.203-4.021 1.056.885-3.225-.213-.338A9.968 9.968 0 0 1 2 12c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10z"/>
+    </svg>
+  </button>
+</body>
+</html>
